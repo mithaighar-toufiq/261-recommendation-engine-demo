@@ -1,0 +1,51 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#ece7db;color:#20242c}
+.top{display:flex;gap:16px;align-items:center;background:#20242c;color:#ece7db;padding:22px 5vw}
+.top h1{margin:2px 0 6px;font-size:clamp(24px,4vw,38px)}
+.kicker{margin:0;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#d98a2b;font-family:Arial,sans-serif;font-weight:bold}
+.sub{margin:0;max-width:760px;line-height:1.5;color:#cfc9b8}
+.logo{flex:0 0 auto}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 30px}
+.notice{background:#fff7e6;border-left:5px solid #d98a2b;padding:14px 16px;line-height:1.55;margin-bottom:16px}
+.panel{background:#fbf9f3;border:1px solid #d8d0bc;border-radius:10px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:20px}
+.mt{margin-top:26px}
+.hint{color:#5c5a4e;font-size:14px;line-height:1.5}
+.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.control{flex:1 1 300px}
+.control label{font-family:Arial,sans-serif;font-weight:bold;font-size:14px}
+input[type=range]{width:100%;accent-color:#b96f14;margin-top:10px}
+.buttons{display:flex;gap:10px;flex-wrap:wrap}
+button{font-family:Arial,sans-serif;font-weight:bold;background:#20242c;color:#f3eede;border:0;border-radius:7px;padding:11px 16px;cursor:pointer}
+button:hover{background:#b96f14}
+button.ghost{background:transparent;color:#20242c;border:2px solid #20242c}
+button.ghost:hover{background:#20242c;color:#f3eede}
+.status{flex:1 1 100%;margin:0;font-family:Arial,sans-serif;font-size:14px;color:#7a4a08;min-height:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #e3dcc8}
+.item:last-child{border-bottom:0}
+.item .title{font-weight:bold}
+.item .meta{font-size:13px;color:#6a675a;font-family:Arial,sans-serif;margin-top:2px}
+.rate{display:flex;gap:4px;flex:0 0 auto}
+.rate button{width:32px;height:32px;padding:0;border-radius:50%;background:#e7e0cb;color:#20242c;border:1px solid #c9c0a4}
+.rate button.on{background:#d98a2b;color:#fff;border-color:#b96f14}
+.rate button.clearBtn{width:auto;border-radius:16px;padding:0 10px;font-size:12px}
+.rec{border:1px solid #e3dcc8;border-left:5px solid #d98a2b;border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.rec .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rec .title{font-weight:bold;font-size:17px}
+.score{font-family:Arial,sans-serif;font-weight:bold;color:#b96f14;white-space:nowrap}
+.why{margin:7px 0 0;padding-left:18px;font-size:14px;line-height:1.55;color:#3d3b32}
+.barRow{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-family:Arial,sans-serif;font-size:14px}
+.bar{height:12px;background:#e7e0cb;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#2e6f5e}
+.bar.genre i{background:#d98a2b}
+.bar.genre i.neg{background:#a63d2f}
+.tableWrap{overflow-x:auto}
+table{border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px;min-width:760px;width:100%}
+th,td{border:1px solid #ddd4ba;padding:7px 8px;text-align:center}
+th{background:#20242c;color:#ece7db}
+td:first-child,th:first-child{text-align:left;font-weight:bold}
+tr.you td{background:#fff1d6;font-weight:bold}
+.empty{color:#6a675a;line-height:1.55}
+footer{text-align:center;padding:20px;font-family:Arial,sans-serif;font-weight:bold;letter-spacing:1px;color:#5c5a4e}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.item{flex-direction:column;align-items:flex-start}}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>261 Recommendation Engine Demo - AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="56" height="56"><rect x="2" y="2" width="60" height="60" rx="8" fill="#20242c"/><rect x="8" y="10" width="48" height="44" rx="3" fill="none" stroke="#e8e2d4" stroke-width="3"/><path d="M16 10 V54 M48 10 V54" stroke="#e8e2d4" stroke-width="2.5"/><path d="M8 20 H16 M8 32 H16 M8 44 H16 M48 20 H56 M48 32 H56 M48 44 H56" stroke="#e8e2d4" stroke-width="2.5"/><circle cx="32" cy="32" r="8" fill="#d98a2b"/><path d="M29 27 L38 32 L29 37 Z" fill="#20242c"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 261 - AI</p>
+    <h1>Recommendation Engine Demo</h1>
+    <p class="sub">Rate a few sample films and the engine blends two classic methods - collaborative filtering (people with taste like yours) and content-based filtering (genres you rate highly) - to rank what you have not seen.</p>
+  </div>
+</header>
+<main>
+  <section class="notice">
+    <strong>Honest label:</strong> this is a local, classical recommendation demo running entirely in your browser. It is not a cloud LLM, not deep learning, and not connected to any streaming service. All films, users and ratings below are invented sample data embedded in the page.
+  </section>
+
+  <section class="panel controls">
+    <div class="control">
+      <label for="blend">Method blend: <span id="blendLabel">60% collaborative / 40% content</span></label>
+      <input type="range" id="blend" min="0" max="100" step="10" value="60">
+      <p class="hint">Slide to 0 for pure genre matching, 100 for pure similar-user matching.</p>
+    </div>
+    <div class="control buttons">
+      <button type="button" id="seedBtn">Load a sample taste profile</button>
+      <button type="button" id="clearBtn" class="ghost">Clear my ratings</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>1. Rate the sample films</h2>
+      <p class="hint">Tap 1 to 5. Rate at least 3 films for personalised results; with fewer, the engine falls back to overall popularity and says so.</p>
+      <div id="itemList"></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Recommended for you</h2>
+      <div id="recList"></div>
+      <h2 class="mt">How similar are the sample users to you?</h2>
+      <p class="hint">Pearson correlation over films you have both rated, from -1 (opposite taste) to +1 (identical taste). These weights drive the collaborative half.</p>
+      <div id="simList"></div>
+      <h2 class="mt">Your genre profile</h2>
+      <div id="genreList"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>The sample ratings matrix</h2>
+    <p class="hint">Every number the engine uses is visible here. A dash means that sample user has not rated that film. Your own row updates as you rate.</p>
+    <div class="tableWrap"><table id="matrix"></table></div>
+  </section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
